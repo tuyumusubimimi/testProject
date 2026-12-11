@@ -1,9 +1,10 @@
-FROM php:8.4.27-apache
+FROM php:8.4-apache
 
 WORKDIR /var/www/html
 
 # システムライブラリとComposerを導入
-RUN apt-get update && apt-get install -y \
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    apache2 \
     libzip-dev \
     libxml2-dev \
     libonig-dev \
