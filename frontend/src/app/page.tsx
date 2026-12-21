@@ -1,11 +1,11 @@
 'use client';
 import { useForm } from 'react-hook-form';
 import { useEffect, useState } from 'react';
-import './globals.css';
 import { useRouter } from "next/navigation";
 import { checkSession } from './common';
 import Image from 'next/image';
 import styles from './main.module.css';
+import Header from '@/components/header';
 
 type UpLoadFormData = {
   upload_file: File,
@@ -22,28 +22,6 @@ export default function Home() {
     handleSubmit, 
     formState:{errors},
   } = useForm<UpLoadFormData>();
-
-  // ログアウト処理
-  const handleLogout = async() => {
-    // logoutAPIへデータを送信
-    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/logout.php`, {
-      method: "POST",
-      headers: {
-          "Content-Type": "application/json",
-      },
-      credentials: "include",
-    });
-
-    // APIから結果を受信
-    const result = await response.json();
-
-    console.log("logout:", result);
-
-    // ログアウト処理が完了したらログイン画面へ遷移
-    if (!result.loggedIn) {
-        router.push("/login");
-    }
-  };
 
   // The Cat APIから画像を取得する関数
   const handleGame = async() => {
@@ -85,12 +63,10 @@ export default function Home() {
         return null;
     }
   return (
+    <>
+    <Header title={'Home'} isLogin={true}></Header>
     <main>
-      <div>Home</div>
       <div>
-        <div className={styles.content}>
-          <button onClick={handleLogout}>ログアウト</button>
-        </div>
         <div className={styles.content}>
           <div>
             <button onClick={handleGame}>猫画像</button>
@@ -122,5 +98,6 @@ export default function Home() {
         </div>
       </div>
     </main>
+    </>
   );
 }

@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
+import styles from './toggleButton.module.css';
 
 interface prop{
     onClick:(value: boolean) => void;
@@ -11,7 +12,7 @@ interface prop{
  * @param param0 
  * @returns onClick トグルボタンが押されたら親に返される関数
  */
-export default function toggleButton({onClick} : prop){
+export default function ToggleButton({onClick} : prop){
     const [isOn, setIsOn] = useState(false);
 
     const {
@@ -25,8 +26,9 @@ export default function toggleButton({onClick} : prop){
     }
 
     return (
+        <>
         <span>
-            <button className='toggleButton' onClick={handleSubmit(onSubmit)}>
+            <button type='button'  className={styles.toggle_button} onClick={handleSubmit(onSubmit)}>
                 <Image 
                 src={isOn ? '/img/eye.svg' : '/img/closeEye.svg'} 
                 alt='トグルボタン'
@@ -35,5 +37,6 @@ export default function toggleButton({onClick} : prop){
                 />
             </button>
         </span>
+        </>
     );
 }

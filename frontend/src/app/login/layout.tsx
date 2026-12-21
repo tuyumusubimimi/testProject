@@ -5,7 +5,6 @@ export default function LoginLayout({
 }){
     return(
         <div>
-            <h2>login</h2>
             {children}
         </div>
     )

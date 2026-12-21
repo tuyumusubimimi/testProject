@@ -4,6 +4,7 @@ import '../globals.css';
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from 'react';
 import { checkSession } from '../common';
+import Header from '@/components/header';
 import ToggleButton from '@/components/toggleButton';
 
 // ログインフォームから送るデータのデータ型を定義
@@ -81,7 +82,7 @@ export default function Login(){
 
     return(
         <div>
-            <h1>ログイン画面</h1>
+            <Header title={'ログイン画面'} isLogin={false}></Header>
             <div>
                 <form onSubmit={handleSubmit(onSubmit)}>
                     <div>
