@@ -38,6 +38,17 @@ header {
   margin-top: 3em;
 }
 
+main{
+  display: grid;
+  gap: 1em;
+}
+
+.returnLink{
+  font-size: small;
+  margin-top: 1em;
+  margin-bottom: 1em;
+}
+
 button {
   background-color: var(--button_background);
   border: solid 0px;

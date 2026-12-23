@@ -1,5 +1,5 @@
 'use client';
-import { useForm } from 'react-hook-form';
+
 import { useEffect, useState } from 'react';
 import { useRouter } from "next/navigation";
 import { checkSession } from './common';
@@ -7,21 +7,11 @@ import Image from 'next/image';
 import styles from './main.module.css';
 import Header from '@/components/header';
 
-type UpLoadFormData = {
-  upload_file: File,
-}
-
 export default function Home() {
   const [checkingSession, setCheckingSession] = useState(true);
   const [images, setImages] = useState([]);
 
   const router = useRouter();
-
-  const {
-    register,
-    handleSubmit, 
-    formState:{errors},
-  } = useForm<UpLoadFormData>();
 
   // The Cat APIから画像を取得する関数
   const handleGame = async() => {
@@ -36,10 +26,6 @@ export default function Home() {
     const result = await response.json();
     console.log('cat:', result);
     setImages(result);
-  };
-
-  const updateSubmit = () => {
-    console.log('up');
   };
 
   useEffect(() => {
@@ -78,23 +64,7 @@ export default function Home() {
           </div>
         </div>
         <div className={styles.content}>
-          <form onSubmit={handleSubmit(updateSubmit)}>
-            <input
-              type="file"
-              id='upload_file'
-              className="hidden"
-              accept=".xlsx"
-              {...register('upload_file', {
-                required: 'アップロードするファイルを選択してください。',
-                pattern: {
-                  value: /\.xlsx$/,
-                  message: 'Excelファイルを選択してください。'
-                },
-              })}
-            />
-            {errors.upload_file && <div className='error'>{errors.upload_file.message}</div>}
-            <div><button type='submit'>Excelファイルアップロード</button></div>
-          </form>
+          <a href='/createSql'>SQLファイル自動生成機能</a>
         </div>
       </div>
     </main>
