@@ -30,8 +30,19 @@ export default function CreateSql(){
         });
 
         // APIから結果を受信
-        const result = await response.json();
-        console.log(result);
+        const blob = await response.blob();
+        console.log(blob);
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement("a");
+
+        a.href = url;
+        a.download = "output.sql";
+
+        document.body.appendChild(a);
+        a.click();
+
+        a.remove();
+        window.URL.revokeObjectURL(url);
     };
 
     return(
@@ -65,6 +76,16 @@ export default function CreateSql(){
                         {errors.upload_file && <div className='error'>{errors.upload_file.message}</div>}
                         <div><button type='submit'>Excelファイルアップロード</button></div>
                     </form>
+                </div>
+                <div>
+                    <div>Excelファイルについての注意点</div>
+                    <ul>
+                        <li>Excelファイルのデータを使ってテーブルにInsertするSQLファイルを作成する機能です。</li>
+                        <li>テーブルごとにシートを作成し、シート名はテーブル名にしてください。</li>
+                        <li>シートの一番上の行にはカラム名を指定してください。</li>
+                        <li>行：レコード、列：カラムの形でデータを作成してください。</li>
+                        <li>現時点ではすべて文字列として扱っています（今後データタイプに対応予定）</li>
+                    </ul>
                 </div>
             </main>
         </>
