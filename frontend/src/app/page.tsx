@@ -42,12 +42,13 @@ export default function Home() {
     };
 
     check();
-}, [router]);
+  }, [router]);
 
-    // SESSION確認中はTOPを表示しない
-    if (checkingSession) {
-        return null;
-    }
+  // SESSION確認中はTOPを表示しない
+  if (checkingSession) {
+      return null;
+  }
+
   return (
     <>
     <Header title={'Home'} isLogin={true}></Header>

@@ -1,25 +1,37 @@
 "use client";
 
 import Header from "@/components/header";
-import { match } from "assert";
+import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 
 type UpLoadFormData = {
-  upload_file: FileList,
+    upload_file: FileList,
 }
 
 export default function CreateSql(){
+    const [file, setFile] = useState<File | null>(null);
+    
     const {
         register,
-        handleSubmit, 
         formState:{errors},
     } = useForm<UpLoadFormData>();
     
-    const updateSubmit = (data: UpLoadFormData) => {
-        // const fileName = data.upload_file[0].name;
-        // const regExp = new RegExp('\.xlsx$');
-        // const isExcel = regExp.test(fileName);
-        // console.log(isExcel);
+    const updateSubmit = async(e: React.SubmitEvent) => {
+        e.preventDefault();
+        if(!file){alert('アップロードエラー'); return;}
+
+        const formData = new FormData();
+        formData.append('upload_file', file);
+
+        const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/createSql.php`, {
+            method: "POST",
+            credentials: "include",
+            body: formData,
+        });
+
+        // APIから結果を受信
+        const result = await response.json();
+        console.log(result);
     };
 
     return(
@@ -30,7 +42,7 @@ export default function CreateSql(){
                     <a href="/">Homeへ戻る</a>
                 </div>
                 <div>
-                    <form onSubmit={handleSubmit(updateSubmit)}>
+                    <form onSubmit={updateSubmit}>
                         <input
                         type="file"
                         id='upload_file'
@@ -44,10 +56,11 @@ export default function CreateSql(){
                             validate:{
                                 isExcel: (file)=>{
                                     const regExp = new RegExp('\.xlsx$');
-                                    return regExp.test(file[0].name) ? true : 'excelファイルを選択してください。';
+                                    return regExp.test(file[0].name) ? true : 'excelファイル(.xlsx)を選択してください。';
                                 }
                             },
                         })}
+                        onChange={(e) => setFile(e.target.files?.[0] || null)}
                         />
                         {errors.upload_file && <div className='error'>{errors.upload_file.message}</div>}
                         <div><button type='submit'>Excelファイルアップロード</button></div>
